@@ -117,3 +117,8 @@ exclude: [
   "reveal.js/LICENSE",
   "reveal.js/package.json"
 ]
+
+## Jekyll excludes node_modules by default, which would drop the bundled
+## reveal.js assets from the build. Force them back into the output so the
+## published site (e.g. GitHub Pages) can load reveal.js CSS/JS.
+include: ["node_modules"]
