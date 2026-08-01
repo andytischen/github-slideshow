@@ -23,15 +23,18 @@ fi
 # Clean and recreate
 rm -rf "$DEST"
 mkdir -p "$DEST/css/theme" "$DEST/css/print" "$DEST/js" \
-         "$DEST/lib/css" \
+         "$DEST/lib/css" "$DEST/lib/font" \
          "$DEST/plugin/markdown" "$DEST/plugin/highlight" "$DEST/plugin/notes"
 
 echo "Copying reveal.js assets..."
 cp "$REVEAL/css/reset.css"               "$DEST/css/"
 cp "$REVEAL/css/reveal.css"              "$DEST/css/"
-cp "$REVEAL/css/theme/moon.css"          "$DEST/css/theme/"
+# The theme pulls Lato from Google Fonts; strip it so the sandboxed app does not
+# make a network request that can never succeed.
+sed '/fonts\.googleapis\.com/d' "$REVEAL/css/theme/moon.css" > "$DEST/css/theme/moon.css"
 cp -R "$REVEAL/css/print/."             "$DEST/css/print/"
 cp "$REVEAL/lib/css/monokai.css"         "$DEST/lib/css/"
+cp -R "$REVEAL/lib/font/."              "$DEST/lib/font/"
 cp "$REVEAL/js/reveal.js"               "$DEST/js/"
 cp "$REVEAL/plugin/markdown/marked.js"   "$DEST/plugin/markdown/"
 cp "$REVEAL/plugin/markdown/markdown.js" "$DEST/plugin/markdown/"
