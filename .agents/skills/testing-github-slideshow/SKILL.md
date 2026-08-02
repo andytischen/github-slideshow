@@ -25,10 +25,9 @@ None required for local testing.
    mv Gemfile Gemfile.bak && mv Gemfile.lock Gemfile.lock.bak
    ```
 
-3. Jekyll does not copy `node_modules/` into `_site/` by default. For local testing, symlink it:
+3. Build the site (`_config.yml` sets `include: ["node_modules"]`, so the bundled reveal.js assets are copied into `_site/` automatically):
    ```sh
    jekyll build --baseurl "/github-slideshow" -d _site
-   ln -s $(pwd)/node_modules _site/node_modules
    ```
 
 4. Serve the site:
@@ -42,7 +41,7 @@ None required for local testing.
 ### Layouts
 - **Presentation layout** (`index.html` -> `presentation.html`): Should render with `<html class="dark">` (solarized theme), `<div class="reveal"><div class="slides">`, and include `script.html`.
 - **Slide layout** (`_posts/*.md` -> `slide.html`): Should render with plain `<html>` (no class), `<div class="reveal"><div class="step">`.
-- **Print layout** (`print.html`): Should render with plain `<html>`, `<div class="reveal">` without inner wrapper.
+- **Print layout** (`_layouts/print.html`): Should render with plain `<html>`, `<div class="reveal">` without inner wrapper.
 
 ### Asset Paths
 - All CSS/JS assets should load from `node_modules/reveal.js/` (check Network tab for 200s).
@@ -65,5 +64,5 @@ Only intentional changes should appear in the diff (no structural HTML differenc
 
 ## Known Issues
 - The `Gemfile` requires `github-pages` gem which has many dependencies incompatible with newer Ruby. Moving Gemfile aside lets standalone Jekyll work fine for testing.
-- `node_modules` must be symlinked into `_site` for local serving (not an issue on GitHub Pages).
+- reveal.js assets live under `node_modules/reveal.js` and are committed to the repo; `_config.yml`'s `include: ["node_modules"]` ensures they land in `_site` for both local serving and GitHub Pages.
 - The `jemoji` plugin must be installed separately (`sudo gem install jemoji`).
