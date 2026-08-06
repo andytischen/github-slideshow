@@ -12,16 +12,24 @@
 				// More info about config & dependencies:
 				// - https://github.com/hakimel/reveal.js#configuration
 				// - https://github.com/hakimel/reveal.js#dependencies
-				Reveal.initialize({
-					hash: true,
-					dependencies: [
-						{ src: '{{ reveal_path }}/plugin/markdown/marked.js' },
-						{ src: '{{ reveal_path }}/plugin/markdown/markdown.js' },
-						{ src: '{{ reveal_path }}/plugin/highlight/highlight.js' },
-						{ src: '{{ reveal_path }}/plugin/notes/notes.js', async: true }
-					]
-				}).catch(function(error) {
+				try {
+					// reveal.js 3.x returns undefined; 4.x returns a promise.
+					var started = Reveal.initialize({
+						hash: true,
+						dependencies: [
+							{ src: '{{ reveal_path }}/plugin/markdown/marked.js' },
+							{ src: '{{ reveal_path }}/plugin/markdown/markdown.js' },
+							{ src: '{{ reveal_path }}/plugin/highlight/highlight.js' },
+							{ src: '{{ reveal_path }}/plugin/notes/notes.js', async: true }
+						]
+					});
+					if (started && typeof started.catch === 'function') {
+						started.catch(function(error) {
+							console.error('Reveal.initialize failed:', error);
+						});
+					}
+				} catch (error) {
 					console.error('Reveal.initialize failed:', error);
-				});
+				}
 			})();
 		</script>
