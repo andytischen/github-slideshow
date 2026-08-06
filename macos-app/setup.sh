@@ -52,11 +52,18 @@ if [ -d "$POSTS_DIR" ]; then
     # Extract body (everything after the second ---)
     body=$(awk 'BEGIN{n=0} /^---/{n++; next} n>=2{print}' "$post")
 
+    # reveal.js only converts Markdown inside data-markdown sections
+    md="$body"
+    if [ -n "$title" ]; then
+      md="# $title
+
+$body"
+    fi
+
     SLIDES="$SLIDES
-      <section class=\"step slide\">
-        $([ -n "$title" ] && echo "<h1>$title</h1>")
-        $body
-      </section>"
+      <section class=\"step slide\" data-markdown><textarea data-template>
+$md
+</textarea></section>"
   done
 fi
 
@@ -94,7 +101,7 @@ $SLIDES
           '<p style="padding:2rem;color:#e94560;font-family:system-ui;">Error: reveal.js failed to load.</p>';
         return;
       }
-      Reveal.initialize({
+      var revealConfig = {
         hash: true,
         controls: false,
         progress: true,
@@ -118,9 +125,18 @@ $SLIDES
           { src: 'plugin/highlight/highlight.js' },
           { src: 'plugin/notes/notes.js', async: true }
         ]
-      }).catch(function(err) {
+      };
+      try {
+        // reveal.js 3.x returns undefined; 4.x returns a promise.
+        var started = Reveal.initialize(revealConfig);
+        if (started && typeof started.catch === 'function') {
+          started.catch(function(err) {
+            console.error('Reveal.initialize failed:', err);
+          });
+        }
+      } catch (err) {
         console.error('Reveal.initialize failed:', err);
-      });
+      }
     })();
   </script>
 </body>

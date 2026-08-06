@@ -1,6 +1,25 @@
 import SwiftUI
 import WebKit
 
+private func htmlEscaped(_ text: String) -> String {
+    text.replacingOccurrences(of: "&", with: "&amp;")
+        .replacingOccurrences(of: "<", with: "&lt;")
+        .replacingOccurrences(of: ">", with: "&gt;")
+        .replacingOccurrences(of: "\"", with: "&quot;")
+        .replacingOccurrences(of: "'", with: "&#39;")
+}
+
+private func errorPageHTML(title: String, message: String) -> String {
+    """
+    <html>
+    <body style="background:#1a1a2e;color:#e94560;font-family:system-ui;padding:3rem;">
+    <h1>\(htmlEscaped(title))</h1>
+    <p>\(htmlEscaped(message))</p>
+    </body>
+    </html>
+    """
+}
+
 struct PresentationWebView: UIViewRepresentable {
     func makeUIView(context: Context) -> WKWebView {
         let config = WKWebViewConfiguration()
@@ -33,15 +52,7 @@ struct PresentationWebView: UIViewRepresentable {
     func makeCoordinator() -> Coordinator { Coordinator() }
 
     private func loadError(in webView: WKWebView, message: String) {
-        let html = """
-        <html>
-        <body style="background:#1a1a2e;color:#e94560;font-family:system-ui;padding:3rem;">
-        <h1>Presentation Not Found</h1>
-        <p>\(message)</p>
-        </body>
-        </html>
-        """
-        webView.loadHTMLString(html, baseURL: nil)
+        webView.loadHTMLString(errorPageHTML(title: "Presentation Not Found", message: message), baseURL: nil)
     }
 
     class Coordinator: NSObject, WKNavigationDelegate {
@@ -51,15 +62,10 @@ struct PresentationWebView: UIViewRepresentable {
 
         func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {
             NSLog("Provisional navigation failed: %@", error.localizedDescription)
-            let html = """
-            <html>
-            <body style="background:#1a1a2e;color:#e94560;font-family:system-ui;padding:3rem;">
-            <h1>Load Error</h1>
-            <p>\(error.localizedDescription)</p>
-            </body>
-            </html>
-            """
-            webView.loadHTMLString(html, baseURL: nil)
+            webView.loadHTMLString(
+                errorPageHTML(title: "Load Error", message: error.localizedDescription),
+                baseURL: nil
+            )
         }
     }
 }
