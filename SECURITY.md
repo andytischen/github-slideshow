@@ -2,20 +2,16 @@
 
 ## Supported Versions
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
-
-| Version | Supported          |
-| ------- | ------------------ |
-| 5.1.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :white_check_mark: |
-| < 4.0   | :x:                |
+This project is a GitHub Learning Lab demonstration repository and does not
+publish versioned releases. Security updates, when applicable, are applied to
+the latest state of the `master` branch.
 
 ## Reporting a Vulnerability
 
-Use this section to tell people how to report a vulnerability.
+If you discover a security vulnerability, please report it privately using
+[GitHub's private vulnerability reporting](https://github.com/andytischen/github-slideshow/security/advisories/new)
+rather than opening a public issue.
 
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+You can expect an acknowledgement within a few days. We will keep you informed
+of the progress toward a fix and may ask for additional details to help us
+reproduce and resolve the issue.
