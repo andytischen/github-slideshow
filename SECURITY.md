@@ -9,7 +9,7 @@ the latest state of the `master` branch.
 ## Reporting a Vulnerability
 
 If you discover a security vulnerability, please report it privately using
-[GitHub's private vulnerability reporting](https://github.com/andytischen/github-slideshow/security/advisories/new)
+[GitHub's private vulnerability reporting](../../security/advisories/new)
 rather than opening a public issue.
 
 You can expect an acknowledgement within a few days. We will keep you informed
